@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Emprendelog - Comunidad de Emprendedoras</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-brand">
+          <div class="hero-logo">
+            <span class="hero-logo-text">E</span>
+          </div>
+          <div>
+            <h1 class="hero-title">Emprendelog</h1>
+            <p class="hero-subtitle">
+              Comunidad y red de apoyo para mujeres emprendedoras.
+            </p>
+          </div>
+        </div>
+        <p class="hero-tagline">
+          Conecta, aprende y crea oportunidades de negocio en un entorno seguro y colaborativo.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="card join-card">
+          <h2>Únete a la comunidad</h2>
+          <p class="section-text">
+            Déjanos tus datos y te sumamos a la red de talleres, mentorías y networking.
+          </p>
+          <form id="member-form" class="form">
+            <div class="field">
+              <label for="name">Nombre*</label>
+              <input id="name" name="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email*</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="city">Ciudad</label>
+              <input id="city" name="city" />
+            </div>
+            <div class="field">
+              <label for="project">Proyecto / Emprendimiento</label>
+              <input id="project" name="project" />
+            </div>
+            <div class="field">
+              <label for="interests">Intereses (separados por comas)</label>
+              <input
+                id="interests"
+                name="interests"
+                placeholder="networking, marketing digital, finanzas..."
+              />
+            </div>
+            <button class="btn-primary" type="submit">Quiero sumarme</button>
+            <p id="member-message" class="form-message"></p>
+          </form>
+
+          <div class="divider"></div>
+
+          <h3 class="subheading">Ya tengo cuenta</h3>
+          <form id="login-form" class="form form-compact">
+            <div class="field">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" name="loginEmail" type="email" required />
+            </div>
+            <button class="btn-secondary" type="submit">Iniciar sesión</button>
+            <p id="login-message" class="form-message"></p>
+          </form>
+        </section>
+
+        <section class="card feed-section">
+          <div class="feed-title-row">
+            <h2>Feed de socias</h2>
+            <span class="badge-socias">Solo socias</span>
+          </div>
+          <p class="section-text">
+            Comparte fotos de tu negocio, productos o lo que viviste en networking y eventos. Solo lo ven las personas registradas.
+          </p>
+          <div id="auth-strip" class="auth-strip">
+            <div class="auth-left">
+              <span id="auth-status" class="auth-status">Estado: sin sesión</span>
+            </div>
+            <div class="auth-right">
+              <button id="admin-open" class="btn-secondary" type="button">Admin</button>
+              <button id="logout" class="btn-secondary" type="button">Salir</button>
+            </div>
+          </div>
+          <form id="post-form" class="form form-compact">
+            <div class="field">
+              <label for="photo">Foto (recomendado)</label>
+              <input
+                id="photo"
+                name="photo"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+              />
+            </div>
+            <div class="field">
+              <label for="caption">Texto</label>
+              <textarea
+                id="caption"
+                name="caption"
+                rows="3"
+                placeholder="Describe tu negocio, tu producto o lo que aprendiste en el networking…"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label for="kind">Tipo de publicación</label>
+              <select id="kind" name="kind">
+                <option value="negocio">Mi negocio / producto</option>
+                <option value="networking">Networking</option>
+                <option value="evento">Evento o taller</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <button class="btn-primary" type="submit">Publicar en el feed</button>
+            <p id="post-message" class="form-message"></p>
+          </form>
+
+          <div id="feed-grid" class="feed-grid"></div>
+        </section>
+
+        <section class="card small">
+          <h2>Próximos pasos</h2>
+          <ul class="bullets">
+            <li>Talleres en línea entre emprendedoras.</li>
+            <li>Mentorías 1:1 y en grupo.</li>
+            <li>Eventos de networking y colaboraciones.</li>
+          </ul>
+          <p class="section-text small-text">
+            El feed es privado: solo para socias registradas. Si no ves publicaciones, inicia sesión con tu correo.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="admin-dialog" class="dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-head">
+          <strong>Administración</strong>
+          <button class="btn-secondary" value="close">Cerrar</button>
+        </div>
+        <p class="section-text">
+          Inicia sesión como administradora para ver quién se da de alta.
+        </p>
+        <div class="field">
+          <label for="adminPassword">Contraseña admin</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" />
+        </div>
+        <div class="dialog-actions">
+          <button id="admin-login" class="btn-primary" type="button">Entrar</button>
+          <button id="admin-load" class="btn-secondary" type="button">Ver altas</button>
+        </div>
+        <p id="admin-message" class="form-message"></p>
+        <ul id="admin-members" class="members"></ul>
+      </form>
+    </dialog>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
+
